@@ -260,7 +260,7 @@ footer{background:var(--graphite);color:#a9ab9a;padding:28px 0;font-size:.85rem}
   <label>Пожелания и размеры<textarea name="msg" rows="3"></textarea></label>
   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
   <div class="err" id="err" role="status" aria-live="polite"></div>
-  <div class="fb"><button class="btn" type="submit" id="send-form">Отправить на email</button><button class="btn" type="button" data-send="wa">WhatsApp</button><button class="btn tg" type="button" data-send="tg">Telegram</button></div>
+  <div class="fb"><button class="btn" type="submit" id="send-form">Отправить заявку</button><button class="btn" type="button" data-send="wa">WhatsApp</button><button class="btn tg" type="button" data-send="tg">Telegram</button></div>
   <p class="note">Можно отправить заявку на email или открыть готовое сообщение в WhatsApp/Telegram и нажать «Отправить».</p>
  </form>
 </div></section>
@@ -352,7 +352,7 @@ $("#f").addEventListener("submit",async e=>{
  payload._subject="Новая заявка с сайта besedki-kazani.ru";
  payload._template="table";
  try{
-  const response=await fetch("https://formsubmit.co/ajax/mrSadMen@yandex.ru",{
+  const response=await fetch("https://formsubmit.co/ajax/bitov_stroy@mail.ru",{
    method:"POST",
    headers:{Accept:"application/json","Content-Type":"application/json"},
    body:JSON.stringify(payload)
