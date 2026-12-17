@@ -365,7 +365,8 @@ $("#f").addEventListener("submit",async e=>{
   form.reset();
   err.textContent="Заявка отправлена. Спасибо! Мы свяжемся с вами.";
  }catch(error){
-  err.textContent="Не удалось отправить заявку. Попробуйте ещё раз или позвоните нам.";
+  console.error("Ошибка отправки заявки:",error);
+  err.textContent="Ошибка отправки: "+(error&&error.message?error.message:"неизвестная ошибка")+". Позвоните нам или попробуйте позже.";
  }finally{
   button.disabled=false;
  }
