@@ -259,6 +259,7 @@ footer{background:var(--graphite);color:#a9ab9a;padding:28px 0;font-size:.85rem}
   <input type="hidden" name="_template" value="table">
   <label>Имя<input name="name" autocomplete="name" required></label>
   <label>Телефон<input name="phone" type="tel" autocomplete="tel" placeholder="+7" required></label>
+  <label>Населённый пункт в Татарстане<input name="location" autocomplete="address-level2" placeholder="Например, Зеленодольск"></label>
   <label>Модель<select name="model" id="model"><option>Пока не выбрал(а)</option></select></label>
   <label>Пожелания и размеры<textarea name="msg" rows="3"></textarea></label>
   <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
@@ -304,7 +305,9 @@ $("#grid").innerHTML=MODELS.map((m,i)=>{const o=m.opts;return `<article class="c
 $("#grid").addEventListener("change",e=>{const s=e.target.closest(".sz");if(!s)return;const m=MODELS[s.dataset.i],o=m.opts[s.value],c=s.closest(".card");
  $(".price",c).textContent=fmt(o[1]);$("[data-model]",c).dataset.model=m.n+", "+o[0]});
 $("#gal").innerHTML=Array.from({length:CFG.works},(_,i)=>slot(`work-${i+1}.jpg`,`Фото: images/work-${i+1}.jpg`,`Реализованный проект беседки №${i+1}`,i==0?"big":"")).join("");
-$("#model").innerHTML="<option>Пока не выбрал(а)</option>"+MODELS.flatMap(m=>m.opts?m.opts.map(x=>m.n+", "+x[0]):[m.n]).map(t=>`<option>${esc(t)}</option>`).join("");
+$("#model").innerHTML="<option>Пока не выбрал(а)</option>"+MODELS.flatMap(m=>m.opts?m.opts.map(x=>m.n+", "+x[0]):[m.n]).map(t=>`<option>${esc(t)}</option>`).join("")+"<option>Индивидуальный проект</option>";
+const requestParams=new URLSearchParams(location.search);
+if(requestParams.get("request")==="individual"){$("#model").value="Индивидуальный проект";$("[name=msg]").value="Хочу обсудить индивидуальный проект металлической беседки. Прошу связаться для уточнения размеров и комплектации."; }
 /* контакты */
 const tel=CFG.phone?"tel:"+CFG.phone:"#contacts";
 $$("[data-tel]").forEach(a=>a.href=tel);
@@ -323,6 +326,7 @@ function getFormMessage(){
   "Заявка с сайта besedki-kazani.ru",
   "Имя: "+form.elements.namedItem("name").value.trim(),
   "Телефон: "+form.elements.namedItem("phone").value.trim(),
+  "Населённый пункт: "+(form.elements.namedItem("location").value.trim()||"не указан"),
   "Модель: "+form.elements.namedItem("model").value,
   "Пожелания: "+(form.elements.namedItem("msg").value.trim()||"не указаны")
  ].join("\n");
